@@ -2,6 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── 字体（SIL OFL 1.1，免费可商用；文件在 public/fonts/） ── */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* ── 主色主题变量：亮色 = 可读深 lime，暗色 = HoverRelay 采样亮 lime ── */
+:root {
+  --c-primary-50: 251 254 232;
+  --c-primary-100: 244 252 203;
+  --c-primary-200: 233 249 152;
+  --c-primary-300: 181 214 63;
+  --c-primary-400: 154 190 26;
+  --c-primary-500: 122 163 18;
+  --c-primary-600: 100 138 13;
+  --c-primary-700: 82 114 10;
+  --c-primary-800: 66 92 11;
+  --c-primary-900: 52 72 11;
+  --c-primary-950: 26 41 6;
+}
+.dark {
+  --c-primary-50: 251 254 232;
+  --c-primary-100: 244 252 203;
+  --c-primary-200: 233 249 152;
+  --c-primary-300: 223 253 95;
+  --c-primary-400: 199 232 61;
+  --c-primary-500: 167 200 38;
+  --c-primary-600: 111 148 20;
+  --c-primary-700: 85 121 14;
+  --c-primary-800: 66 92 11;
+  --c-primary-900: 52 72 11;
+  --c-primary-950: 20 26 4;
+}
+
 @layer base {
   * {
     @apply border-gray-200 dark:border-dark-700;
@@ -79,12 +121,13 @@
     @apply active:scale-[0.98];
   }
 
-  .btn-primary {
-    @apply bg-gradient-to-r from-primary-500 to-primary-600;
-    @apply text-white shadow-md shadow-primary-500/25;
-    @apply hover:from-primary-600 hover:to-primary-700 hover:shadow-lg hover:shadow-primary-500/30;
+.btn-primary {
+    /* 设计稿：亮 lime 底 + 深色字，亮暗主题通用（见 design/sub2api-restyle） */
+    @apply bg-gradient-to-r from-[#e6ff7d] to-[#d3f649];
+    @apply text-primary-950 shadow-md shadow-primary-500/25;
+    @apply hover:from-[#eefe94] hover:to-[#def854] hover:shadow-lg hover:shadow-primary-500/30;
     @apply dark:shadow-primary-500/20;
-  }
+}
 
   .btn-secondary {
     @apply bg-white dark:bg-dark-800;
