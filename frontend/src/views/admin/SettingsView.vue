@@ -13489,7 +13489,7 @@ watch(
   height: 2px;
   border-radius: 9999px;
   content: "";
-  background: linear-gradient(90deg, #a6cf1f, #818cf8);
+  background: linear-gradient(90deg, #e8a24a, #c47a28);
 }
 
 .settings-tab-icon {

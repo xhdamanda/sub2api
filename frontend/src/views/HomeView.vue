@@ -696,7 +696,7 @@ onMounted(() => {
   color: #a78bfa;
 }
 .code-url {
-  color: #a6cf1f;
+  color: #e8a24a;
 }
 .code-comment {
   color: #64748b;

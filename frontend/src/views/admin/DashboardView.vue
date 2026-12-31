@@ -555,7 +555,7 @@ const userTrendChartData = computed(() => {
     '#ef4444',
     '#8b5cf6',
     '#ec4899',
-    '#a6cf1f',
+    '#e8a24a',
     '#f97316',
     '#6366f1',
     '#84cc16',

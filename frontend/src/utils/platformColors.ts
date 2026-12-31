@@ -114,7 +114,7 @@ const ACCENT: Record<Platform, string> = {
   grok: '#71717a', // zinc-500
   kimi: '#ec4899', // pink-500
   zhipu: '#6366f1', // indigo-500
-  deepseek: '#a6cf1f', // primary-500 (lime)
+  deepseek: '#e8a24a', // primary-400 (amber)
   minimax: '#f43f5e', // rose-500
   opencode_go: '#f59e0b', // amber-500
   typesafe: '#0ea5e9', // sky-500
@@ -123,7 +123,7 @@ const ACCENT: Record<Platform, string> = {
   ollama_cloud: '#78716c', // stone-500
   composite: '#06b6d4', // cyan-500
 }
-const ACCENT_DEFAULT = '#a6cf1f' // primary-500 (lime)
+const ACCENT_DEFAULT = '#e8a24a' // primary-400 (amber)
 
 // ── Accent bar (gradient) ───────────────────────────────────────────
 const ACCENT_BAR: Record<Platform, string> = {

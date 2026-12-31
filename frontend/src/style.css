@@ -16,32 +16,32 @@
   font-display: swap;
 }
 
-/* ── 主色主题变量：亮色 = 可读深 lime，暗色 = HoverRelay 采样亮 lime ── */
+/* ── 主色主题变量（方案 B 暖金版）：亮色 = 白底可读深赭，暗色 = 参考图琥珀铜金 ── */
 :root {
-  --c-primary-50: 251 254 232;
-  --c-primary-100: 244 252 203;
-  --c-primary-200: 233 249 152;
-  --c-primary-300: 181 214 63;
-  --c-primary-400: 154 190 26;
-  --c-primary-500: 122 163 18;
-  --c-primary-600: 100 138 13;
-  --c-primary-700: 82 114 10;
-  --c-primary-800: 66 92 11;
-  --c-primary-900: 52 72 11;
-  --c-primary-950: 26 41 6;
+  --c-primary-50: 255 251 235;
+  --c-primary-100: 254 243 199;
+  --c-primary-200: 253 230 138;
+  --c-primary-300: 252 211 77;
+  --c-primary-400: 245 158 11;
+  --c-primary-500: 217 119 6;
+  --c-primary-600: 180 83 9;
+  --c-primary-700: 146 64 14;
+  --c-primary-800: 120 53 15;
+  --c-primary-900: 69 26 3;
+  --c-primary-950: 31 18 6;
 }
 .dark {
-  --c-primary-50: 251 254 232;
-  --c-primary-100: 244 252 203;
-  --c-primary-200: 233 249 152;
-  --c-primary-300: 223 253 95;
-  --c-primary-400: 199 232 61;
-  --c-primary-500: 167 200 38;
-  --c-primary-600: 111 148 20;
-  --c-primary-700: 85 121 14;
-  --c-primary-800: 66 92 11;
-  --c-primary-900: 52 72 11;
-  --c-primary-950: 20 26 4;
+  --c-primary-50: 253 246 236;
+  --c-primary-100: 249 233 210;
+  --c-primary-200: 244 189 117;
+  --c-primary-300: 240 178 100;
+  --c-primary-400: 232 162 74;
+  --c-primary-500: 217 141 60;
+  --c-primary-600: 196 122 40;
+  --c-primary-700: 163 95 30;
+  --c-primary-800: 122 69 23;
+  --c-primary-900: 74 42 14;
+  --c-primary-950: 31 18 6;
 }
 
 @layer base {
@@ -122,10 +122,10 @@
   }
 
 .btn-primary {
-    /* 设计稿：亮 lime 底 + 深色字，亮暗主题通用（见 design/sub2api-restyle） */
-    @apply bg-gradient-to-r from-[#e6ff7d] to-[#d3f649];
+    /* 设计稿：琥珀底 + 深棕字，亮暗主题通用（见 design/sub2api-amber） */
+    @apply bg-gradient-to-r from-[#f2b264] to-[#d98d3c];
     @apply text-primary-950 shadow-md shadow-primary-500/25;
-    @apply hover:from-[#eefe94] hover:to-[#def854] hover:shadow-lg hover:shadow-primary-500/30;
+    @apply hover:from-[#f6c07a] hover:to-[#dda14e] hover:shadow-lg hover:shadow-primary-500/30;
     @apply dark:shadow-primary-500/20;
 }
 
