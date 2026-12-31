@@ -2,49 +2,111 @@
   <AppLayout>
     <div
       data-testid="profile-shell"
-      class="mx-auto max-w-[950px] space-y-6"
+      class="mx-auto grid max-w-[1100px] gap-6 lg:grid-cols-[208px_1fr] lg:items-start"
     >
-      <ProfileInfoCard
-        :user="user"
-        :linuxdo-enabled="linuxdoOAuthEnabled"
-        :dingtalk-enabled="dingtalkOAuthEnabled"
-        :oidc-enabled="oidcOAuthEnabled"
-        :oidc-provider-name="oidcOAuthProviderName"
-        :wechat-enabled="wechatOAuthEnabled"
-        :wechat-open-enabled="wechatOAuthOpenEnabled"
-        :wechat-mp-enabled="wechatOAuthMPEnabled"
-      />
-
-      <div
-        v-if="contactInfo"
-        class="card border-primary-200 bg-primary-50 p-6 dark:bg-primary-900/20"
-      >
-        <div class="flex items-center gap-4">
-          <div class="rounded-xl bg-primary-100 p-3 text-primary-600">
-            <Icon name="chat" size="lg" />
-          </div>
-          <div>
-            <h3 class="font-semibold text-primary-800 dark:text-primary-200">
-              {{ t('common.contactSupport') }}
-            </h3>
-            <p class="text-sm font-medium">{{ contactInfo }}</p>
-          </div>
+      <!-- 左：锚点子导航（lg 以上显示） -->
+      <nav class="hidden lg:sticky lg:top-24 lg:block">
+        <div class="font-mono text-[12px] uppercase tracking-[0.1em] text-gray-400 dark:text-dark-400">
+          {{ t('nav.profile') }}
         </div>
+        <div class="mt-3 flex flex-col gap-1">
+          <a
+            href="#profile-basic"
+            class="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-dark-300 dark:hover:bg-dark-800 dark:hover:text-white"
+          >
+            <span class="font-mono text-xs font-semibold text-primary-600 dark:text-primary-300">01</span>
+            {{ t('nav.profile') }}
+          </a>
+          <a
+            href="#profile-security"
+            class="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-dark-300 dark:hover:bg-dark-800 dark:hover:text-white"
+          >
+            <span class="font-mono text-xs font-semibold text-primary-600 dark:text-primary-300">02</span>
+            {{ t('auth.passwordLabel') }}
+          </a>
+          <a
+            href="#profile-notify"
+            class="group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-dark-300 dark:hover:bg-dark-800 dark:hover:text-white"
+          >
+            <span class="font-mono text-xs font-semibold text-primary-600 dark:text-primary-300">03</span>
+            {{ t('nav.profile') }}
+          </a>
+        </div>
+      </nav>
+
+      <!-- 右：分组卡片流 -->
+      <div class="min-w-0 space-y-6">
+        <!-- 01 基本资料 -->
+        <section id="profile-basic" class="scroll-mt-24 space-y-6">
+          <div class="flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-gray-400 dark:text-dark-400">
+            <span class="font-semibold text-primary-600 dark:text-primary-300">01</span>
+            <span>/</span>
+            <span class="uppercase">Profile</span>
+            <span>·</span>
+            <span class="font-medium text-gray-600 dark:text-dark-300">{{ t('nav.profile') }}</span>
+          </div>
+          <ProfileInfoCard
+            :user="user"
+            :linuxdo-enabled="linuxdoOAuthEnabled"
+            :dingtalk-enabled="dingtalkOAuthEnabled"
+            :oidc-enabled="oidcOAuthEnabled"
+            :oidc-provider-name="oidcOAuthProviderName"
+            :wechat-enabled="wechatOAuthEnabled"
+            :wechat-open-enabled="wechatOAuthOpenEnabled"
+            :wechat-mp-enabled="wechatOAuthMPEnabled"
+          />
+
+          <div
+            v-if="contactInfo"
+            class="card border-primary-200 bg-primary-50 p-6 dark:bg-primary-900/20"
+          >
+            <div class="flex items-center gap-4">
+              <div class="rounded-xl bg-primary-100 p-3 text-primary-600">
+                <Icon name="chat" size="lg" />
+              </div>
+              <div>
+                <h3 class="font-semibold text-primary-800 dark:text-primary-200">
+                  {{ t('common.contactSupport') }}
+                </h3>
+                <p class="text-sm font-medium">{{ contactInfo }}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 安全 -->
+        <section id="profile-security" class="scroll-mt-24 space-y-6">
+          <div class="flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-gray-400 dark:text-dark-400">
+            <span class="font-semibold text-primary-600 dark:text-primary-300">02</span>
+            <span>/</span>
+            <span class="uppercase">Security</span>
+            <span>·</span>
+            <span class="font-medium text-gray-600 dark:text-dark-300">{{ t('auth.passwordLabel') }}</span>
+          </div>
+          <ProfilePasswordForm />
+          <ProfileTotpCard />
+          <ProfilePasskeyCard :enabled="passkeyEnabled" />
+        </section>
+
+        <!-- 03 通知 -->
+        <section id="profile-notify" class="scroll-mt-24 space-y-6">
+          <div class="flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-gray-400 dark:text-dark-400">
+            <span class="font-semibold text-primary-600 dark:text-primary-300">03</span>
+            <span>/</span>
+            <span class="uppercase">Notify</span>
+            <span>·</span>
+            <span class="font-medium text-gray-600 dark:text-dark-300">{{ t('nav.profile') }}</span>
+          </div>
+          <ProfileBalanceNotifyCard
+            v-if="user && balanceLowNotifyEnabled"
+            :enabled="user.balance_notify_enabled ?? true"
+            :threshold="user.balance_notify_threshold"
+            :extra-emails="user.balance_notify_extra_emails ?? []"
+            :system-default-threshold="systemDefaultThreshold"
+            :user-email="user.email"
+          />
+        </section>
       </div>
-
-      <ProfilePasswordForm />
-
-      <ProfileBalanceNotifyCard
-        v-if="user && balanceLowNotifyEnabled"
-        :enabled="user.balance_notify_enabled ?? true"
-        :threshold="user.balance_notify_threshold"
-        :extra-emails="user.balance_notify_extra_emails ?? []"
-        :system-default-threshold="systemDefaultThreshold"
-        :user-email="user.email"
-      />
-
-      <ProfileTotpCard />
-      <ProfilePasskeyCard :enabled="passkeyEnabled" />
     </div>
   </AppLayout>
 </template>
@@ -107,9 +169,9 @@ onMounted(async () => {
       passkeyEnabled.value = settings.passkey_enabled === true
     })
     .catch((error) => {
-      console.error('Failed to load settings:', error)
+      console.error('Failed to load public settings:', error)
     })
 
-  await Promise.all([profileRefresh, settingsLoad])
+  await Promise.allSettled([profileRefresh, settingsLoad])
 })
 </script>
