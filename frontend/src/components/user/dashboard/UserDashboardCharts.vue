@@ -19,14 +19,22 @@
       </div>
     </div>
 
-    <!-- Charts Grid -->
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <!-- Charts Grid：03 趋势（宽）+ 04 占比（窄） -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
+      <TokenUsageTrend class="lg:col-span-3" :trend-data="trend" :loading="loading" />
+
       <!-- Model Distribution Chart -->
-      <div class="card relative overflow-hidden p-4">
+      <div class="card relative overflow-hidden p-4 lg:col-span-2">
         <div v-if="loading" class="absolute inset-0 z-10 flex items-center justify-center bg-white/50 backdrop-blur-sm dark:bg-dark-800/50">
           <LoadingSpinner size="md" />
         </div>
-        <h3 class="mb-4 text-sm font-semibold text-gray-900 dark:text-white">{{ t('dashboard.modelDistribution') }}</h3>
+        <div class="mb-4 flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-gray-400 dark:text-dark-400">
+          <span class="font-semibold text-primary-600 dark:text-primary-300">04</span>
+          <span>/</span>
+          <span class="uppercase">Mix</span>
+          <span>·</span>
+          <span class="font-medium text-gray-600 dark:text-dark-300">{{ t('dashboard.modelDistribution') }}</span>
+        </div>
         <div class="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
           <div class="h-48 w-48 shrink-0">
             <Doughnut v-if="modelData" :data="modelData" :options="doughnutOptions" />
@@ -56,9 +64,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Token Usage Trend Chart -->
-      <TokenUsageTrend :trend-data="trend" :loading="loading" />
     </div>
   </div>
 </template>
@@ -84,7 +89,7 @@ const modelData = computed(() => !props.models?.length ? null : {
   labels: props.models.map((m: ModelStat) => m.model),
   datasets: [{
     data: props.models.map((m: ModelStat) => m.total_tokens),
-    backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16']
+    backgroundColor: ['#e8a24a', '#c47a28', '#a3937e', '#d98d3c', '#8b6f47', '#f4bd75', '#6b5d4d', '#cfc0a9']
   }]
 })
 

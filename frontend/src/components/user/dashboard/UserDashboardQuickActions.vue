@@ -1,7 +1,13 @@
 <template>
   <div class="card">
     <div class="border-b border-gray-100 px-6 py-4 dark:border-dark-700">
-      <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ t('dashboard.quickActions') }}</h2>
+      <div class="flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-gray-400 dark:text-dark-400">
+        <span class="font-semibold text-primary-600 dark:text-primary-300">06</span>
+        <span>/</span>
+        <span class="uppercase">Quick</span>
+        <span>·</span>
+        <span class="font-medium text-gray-600 dark:text-dark-300">{{ t('dashboard.quickActions') }}</span>
+      </div>
     </div>
     <div class="space-y-3 p-4">
       <button @click="router.push('/keys')" class="group flex w-full items-center gap-4 rounded-xl bg-gray-50 p-4 text-left transition-all duration-200 hover:bg-gray-100 dark:bg-dark-800/50 dark:hover:bg-dark-800">

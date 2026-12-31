@@ -1,8 +1,12 @@
 <template>
   <div class="card p-4">
-    <h3 class="mb-4 text-sm font-semibold text-gray-900 dark:text-white">
-      {{ t('admin.dashboard.tokenUsageTrend') }}
-    </h3>
+    <div class="mb-4 flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-gray-400 dark:text-dark-400">
+      <span class="font-semibold text-primary-600 dark:text-primary-300">03</span>
+      <span>/</span>
+      <span class="uppercase">Trend</span>
+      <span>·</span>
+      <span class="font-medium text-gray-600 dark:text-dark-300">{{ t('admin.dashboard.tokenUsageTrend') }}</span>
+    </div>
     <div v-if="loading" class="flex h-48 items-center justify-center">
       <LoadingSpinner />
     </div>

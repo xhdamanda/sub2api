@@ -17,6 +17,16 @@ export default {
     // User-focused value proposition
     heroSubtitle: 'One Key, All AI Models',
     heroDescription: 'No need to manage multiple subscriptions. Access Claude, GPT, Gemini and more with a single API key',
+    faq: {
+      title: 'FAQ',
+      q1: 'Is Sub2API an official service?',
+      a1: 'No. Sub2API is a third-party API gateway, not affiliated with model vendors; subscription quotas are distributed through the platform, and every request is verifiable in the console.',
+      q2: 'How does pay-as-you-go billing work?',
+      a2: 'Billing is token-based, with real cache priced at official rates; every charge has an itemized bill that matches the vendor.',
+      q3: 'Which clients are supported?',
+      a3: 'Claude Code, Cursor, Cherry Studio and any OpenAI / Anthropic compatible SDK — just change one line of Base URL.'
+    },
+    disclaimer: 'Third-party API gateway · Not affiliated with model vendors',
     tags: {
       subscriptionToApi: 'Subscription to API',
       stickySession: 'Session Persistence',

@@ -17,6 +17,16 @@ export default {
     // 新增：面向用户的价值主张
     heroSubtitle: '一个密钥，畅用多个 AI 模型',
     heroDescription: '无需管理多个订阅账号，一站式接入 Claude、GPT、Gemini 等主流 AI 服务',
+    faq: {
+      title: '常见问题',
+      q1: 'Sub2API 是官方直连吗？',
+      a1: '不是。Sub2API 是第三方 API 网关，非模型厂商官方站点；通过订阅配额分发提供接入，站点数据与模型响应均可在控制台核验。',
+      q2: '按量计费怎么算？',
+      a2: '按 Token 用量计费，真缓存按官方倍率折算；每一笔消费都有逐笔账单，对得上官网。',
+      q3: '支持哪些客户端？',
+      a3: 'Claude Code、Cursor、Cherry Studio 与任意 OpenAI / Anthropic 兼容 SDK，改一行 Base URL 即可接入。'
+    },
+    disclaimer: '第三方 API 网关 · 非模型厂商官方直连',
     tags: {
       subscriptionToApi: '订阅转 API',
       stickySession: '会话保持',

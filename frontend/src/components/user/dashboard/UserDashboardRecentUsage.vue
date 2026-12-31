@@ -1,7 +1,13 @@
 <template>
   <div class="card">
     <div class="flex items-center justify-between border-b border-gray-100 px-6 py-4 dark:border-dark-700">
-      <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ t('dashboard.recentUsage') }}</h2>
+      <div class="flex items-center gap-2 font-mono text-xs tracking-[0.12em] text-gray-400 dark:text-dark-400">
+        <span class="font-semibold text-primary-600 dark:text-primary-300">05</span>
+        <span>/</span>
+        <span class="uppercase">Recent</span>
+        <span>·</span>
+        <span class="font-medium text-gray-600 dark:text-dark-300">{{ t('dashboard.recentUsage') }}</span>
+      </div>
       <span class="badge badge-gray">{{ t('dashboard.last7Days') }}</span>
     </div>
     <div class="p-6">
